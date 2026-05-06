@@ -1,0 +1,41 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:zadanie_7.Models;assembly=zadanie_7"
+        x:Class="zadanie_7.MainWindow"
+        Title="Prosty Sekwencer DNA" Width="600" Height="400">
+  <Grid Margin="10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <!-- wejście -->
+    <StackPanel Grid.Row="0" Margin="0,0,0,6">
+      <TextBlock Text="Wprowadź sekwencję DNA (ACGT):" Margin="0,0,0,4"/>
+      <TextBox x:Name="InputTextBox" AcceptsReturn="True" Height="90" TextWrapping="Wrap"/>
+    </StackPanel>
+
+    <!-- przycisk i status -->
+    <WrapPanel Grid.Row="1" Margin="0,6,0,6">
+      <Button x:Name="CountButton" Click="CountButton_Click" Content="Zlicz sekwencje długości 4" Margin="0,0,8,0"/>
+      <TextBlock x:Name="StatusTextBlock" VerticalAlignment="Center" Foreground="Red"/>
+    </WrapPanel>
+
+    <TextBlock Grid.Row="2" Text="Wyniki (k-mer : liczba wystąpień) - posortowane malejąco:" FontWeight="Bold" Margin="0,6,0,4"/>
+
+    <!-- listbox w wierszu o wysokości * => przewijalny -->
+    <ListBox Grid.Row="3" x:Name="ResultsListBox" ScrollViewer.VerticalScrollBarVisibility="Auto">
+      <ListBox.ItemTemplate>
+        <DataTemplate DataType="models:KmerCount">
+          <StackPanel Orientation="Horizontal" Margin="0,2,0,2">
+            <TextBlock Text="{Binding Kmer}" Width="120" Margin="0,0,8,0"/>
+            <TextBlock Text=":" Margin="0,0,8,0"/>
+            <TextBlock Text="{Binding Count}" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </Grid>
+</Window>
